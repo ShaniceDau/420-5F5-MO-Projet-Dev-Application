@@ -103,8 +103,8 @@ export default function AdminCompte() {
                 setAbonnement(nouvelAbonnement);
             }
 
-            formulaire.motdepasse.value = "";
-            formulaire.confirmer.value = "";
+            formulaire.elements.motdepasse.value = "";
+            formulaire.elements.confirmer.value = "";
             setMessage("Le compte a été modifié.");
         } catch (e) {
             setErreur(e.status ? "La modification a échoué." : MESSAGE_SERVEUR);
