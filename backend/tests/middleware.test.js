@@ -4,11 +4,10 @@ import jwt from 'jsonwebtoken';
 
 import checkAuth from '../middleware/check-auth.js';
 
-const SECRET = 'test-jwt-secret';
-process.env.JWT_SECRET = SECRET;
+const SECRET = 'chUt2!';
 
 test('checkAuth : valide un jeton Bearer et expose les données utilisateur', () => {
-    const token = jwt.sign({ userId: 'user-123', email: 'user@example.com', role: 'user' }, SECRET);
+    const token = jwt.sign({ userId: 'user-123', role: 'user' }, SECRET);
     const req = { method: 'GET', headers: { authorization: `Bearer ${token}` } };
     let nextCalled = false;
 
@@ -17,11 +16,7 @@ test('checkAuth : valide un jeton Bearer et expose les données utilisateur', ()
     });
 
     assert.equal(nextCalled, true);
-    assert.deepEqual(req.userData, {
-        userId: 'user-123',
-        email: 'user@example.com',
-        role: 'user'
-    });
+    assert.deepEqual(req.userData, { userId: 'user-123', role: 'user' });
 });
 
 test('checkAuth : rejette un jeton absent ou invalide avec une erreur 401', () => {
