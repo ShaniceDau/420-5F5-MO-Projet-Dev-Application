@@ -35,3 +35,13 @@ test('le modèle Abonnement valide le type et l’utilisateur', () => {
     });
     assert.equal(invalid.validateSync().errors.type != null, true);
 });
+
+test('le modèle Abonnement exige une date de fin et fournit une date de début par défaut', () => {
+    const abonnement = new Abonnement({
+        userId: '507f1f77bcf86cd799439011',
+        type: 'gratuit'
+    });
+
+    assert.equal(abonnement.startDate instanceof Date, true);
+    assert.equal(abonnement.validateSync().errors.endDate != null, true);
+});
